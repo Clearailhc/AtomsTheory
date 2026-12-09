@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 650" width="100%" height="100%" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="e-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="e-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="e-ind" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="e-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1180" height="650" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Header -->
+  <text x="590" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#0F172A">专家先验加速与去瓶颈实证：以“车间提 OEE 归约路由”与“跨工序寻优地形突破”为例</text>
+  <text x="590" y="55" text-anchor="middle" font-size="12.5" fill="#475569">解决方案/工艺/控制/算法专家一次编码注入母模型：首轮防裸模型转歪，内圈数据拥有一票否决权，残差正交探针突破专家局部上限</text>
+
+  <!-- ==================== LEFT PANEL: OEE WATERFALL & ROUTING CONTRAST ==================== -->
+  <rect x="22" y="72" width="566" height="556" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="22" y="72" width="566" height="34" rx="12" fill="#EEF2FF"/>
+  <rect x="22" y="94" width="566" height="12" fill="#EEF2FF"/>
+  <text x="305" y="94" text-anchor="middle" font-size="13.5" font-weight="700" fill="#312E81">实证一：面对“提高车间 OEE”诉求，专家归约先验如何防止探索转歪？</text>
+
+  <!-- Quantitative OEE Waterfall Breakdown Chart -->
+  <g transform="translate(40, 120)">
+    <rect x="0" y="0" width="530" height="148" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="14" y="20" font-size="11.5" font-weight="700" fill="#1E293B">车间日历工时损失帕累托瀑布拆解（从 Ω 工单与机台状态表自动统计）：</text>
+
+    <!-- Waterfall Bars -->
+    <!-- Total 100% -->
+    <rect x="34" y="36" width="66" height="84" rx="3" fill="#475569"/>
+    <text x="67" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">总工时</text>
+    <text x="67" y="97" text-anchor="middle" font-size="10" fill="#E2E8F0">100%</text>
+
+    <!-- Changeover loss -26% -->
+    <rect x="124" y="36" width="84" height="26" rx="3" fill="#E11D48"/>
+    <text x="166" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">换模换带 -26%</text>
+
+    <!-- Material kitting wait -15% -->
+    <rect x="228" y="62" width="84" height="16" rx="3" fill="#F59E0B"/>
+    <text x="270" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">缺料待机 -15%</text>
+
+    <!-- Speed/micro-stop -5% & Defect -3% -->
+    <rect x="332" y="78" width="76" height="9" rx="2" fill="#94A3B8"/>
+    <text x="370" y="73" text-anchor="middle" font-size="9.5" fill="#475569">微故障/返工 -8%</text>
+
+    <!-- Remaining Actual OEE 51% -->
+    <rect x="432" y="78" width="76" height="42" rx="3" fill="#0284C7"/>
+    <text x="470" y="97" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">实际 OEE</text>
+    <text x="470" y="112" text-anchor="middle" font-size="10" fill="#E0F2FE">仅 51%</text>
+
+    <!-- Bracket highlighting 83% of loss is Scheduling/Kitting! -->
+    <path d="M 124 128 L 124 134 L 312 134 L 312 128" fill="none" stroke="#BE123C" stroke-width="1.6"/>
+    <text x="218" y="144" text-anchor="middle" font-size="10" font-weight="700" fill="#BE123C">占总损失 83%：病根在“订单切太碎 &amp; 齐套错配”</text>
+  </g>
+
+  <!-- Path 1: Bare LLM Failure Branch -->
+  <g transform="translate(40, 282)">
+    <rect x="0" y="0" width="530" height="86" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.4"/>
+    <text x="14" y="22" font-size="12" font-weight="700" fill="#BE123C">✕ 无先验裸大模型盲搜路径（方向跑偏死锁）：</text>
+    <text x="14" y="43" font-size="11" fill="#881337">• 紧盯报表公式 OEE = 时间稼动率(A) × 性能稼动率(P) × 良率(Q)，在机台转速、温湿度字段里</text>
+    <text x="22" y="60" font-size="11" fill="#881337">反复做相关性回归（拟合 R² = 0.11），完全意识不到该去拉 ERP 派单表和排产员合单规则；</text>
+    <text x="14" y="77" font-size="10.5" font-weight="600" fill="#9F1239">• 后果：空转数周产出无效报告，消耗甲方 IT 与业务配合信任。</text>
+  </g>
+
+  <!-- Path 2: Mother Model Multi-Expert Routing + Empirical Veto Branch -->
+  <g transform="translate(40, 382)">
+    <rect x="0" y="0" width="530" height="228" rx="8" fill="#ECFDF5" stroke="#34D399" stroke-width="1.6"/>
+    <text x="14" y="23" font-size="12" font-weight="700" fill="#065F46">✓ 母模型投射四类专家软先验 + 本厂数据实证否决保护：</text>
+
+    <rect x="14" y="35" width="502" height="52" rx="6" fill="#FFFFFF" stroke="#A7F3D0"/>
+    <text x="24" y="53" font-size="11" font-weight="700" fill="#064E3B">Step 1 · 解决方案先验（归约路由）：</text>
+    <text x="24" y="72" font-size="10.5" fill="#334155">首日自动跑完上方瀑布拆解，命中“换模+待料 &gt; 80% 损耗”，直接将 M_J 路由至【派单合单与齐套闭包】</text>
+
+    <rect x="14" y="96" width="502" height="52" rx="6" fill="#FFFFFF" stroke="#A7F3D0"/>
+    <text x="24" y="114" font-size="11" font-weight="700" fill="#064E3B">Step 2 · 运筹算法 + 工艺先验（编译可解保底模型）：</text>
+    <text x="24" y="133" font-size="10.5" fill="#334155">挂载工艺换模时间矩阵 + 运筹专家对称破除的 CP-SAT 声明式约束 DSL（数千工单 5 秒内求得保底最优解）</text>
+
+    <!-- Empirical Veto Safeguard -->
+    <rect x="14" y="158" width="502" height="56" rx="6" fill="#EEF2FF" stroke="#818CF8" stroke-dasharray="4 2"/>
+    <text x="24" y="177" font-size="11" font-weight="700" fill="#312E81">🛡️ 本厂实证数据“一票否决”机制（防专家经验套错工厂）：</text>
+    <text x="24" y="196" font-size="10.5" fill="#1E1B4B">若进入另一家自动化机加厂，内圈拆解发现“换线仅占 4%，工装微卡顿占 74%” → 数据在毫秒级</text>
+    <text x="24" y="209" font-size="10.5" font-weight="600" fill="#4338CA">自动否决排产路由，零人工等待直接切换至【刀具磨损与预防性维护闭包】！</text>
+  </g>
+
+
+  <!-- ==================== RIGHT PANEL: OPTIMIZATION LANDSCAPE & ON-THE-LOOP SCALING ==================== -->
+  <rect x="604" y="72" width="554" height="556" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="604" y="72" width="554" height="34" rx="12" fill="#F0F9FF"/>
+  <rect x="604" y="94" width="554" height="12" fill="#F0F9FF"/>
+  <text x="881" y="94" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0C4A6E">实证二：为什么专家经验不会成为“寻优天花板”或“交付产能瓶颈”？</text>
+
+  <!-- Top Right: 2D Optimization Contour Landscape (Breaking Local Prior Ceiling) -->
+  <g transform="translate(622, 120)">
+    <rect x="0" y="0" width="518" height="252" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="14" y="21" font-size="12" font-weight="700" fill="#1E293B">1. 因果寻优地形图：80% 先验主轴定保底下限 + 20% 残差正交探针破上限</text>
+
+    <!-- Contour Plot Box -->
+    <rect x="24" y="34" width="470" height="176" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <!-- Axes labels -->
+    <text x="255" y="226" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">本站控制维度（如流延刮刀高度 / R2R 反馈增益） →</text>
+    <text x="15" y="130" text-anchor="middle" font-size="10" font-weight="600" fill="#475569" transform="rotate(-90, 15, 130)">跨工序伴随维度（制浆存放/叠层压力）</text>
+
+    <!-- Local Peak 1 (Single-station Expert Prior Subspace - Bottom Horizontal Strip) -->
+    <rect x="30" y="156" width="458" height="44" fill="#EEF2FF" fill-opacity="0.7"/>
+    <line x1="30" y1="156" x2="488" y2="156" stroke="#6366F1" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="480" y="194" text-anchor="end" font-size="9.5" font-weight="600" fill="#4338CA">人类单岗位先验视野子空间（仅盯流延单站）</text>
+
+    <!-- Local Optimum Contours -->
+    <ellipse cx="185" cy="176" rx="58" ry="18" fill="none" stroke="#818CF8" stroke-width="1.3"/>
+    <ellipse cx="185" cy="176" rx="28" ry="9" fill="#C7D2FE" stroke="#4F46E5" stroke-width="1.6"/>
+    <circle cx="185" cy="176" r="4" fill="#4F46E5"/>
+    <text x="185" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="#312E81">局部先验峰 M_J0 (良率 91.4% 保底)</text>
+
+    <!-- Global Peak 2 (Cross-stage Uncropped Omega Space - Upper Right) -->
+    <ellipse cx="368" cy="84" rx="82" ry="36" fill="none" stroke="#6EE7B7" stroke-width="1.3"/>
+    <ellipse cx="368" cy="84" rx="48" ry="21" fill="#D1FAE5" stroke="#10B981" stroke-width="1.5"/>
+    <ellipse cx="368" cy="84" rx="20" ry="9" fill="#A7F3D0" stroke="#059669" stroke-width="1.8"/>
+    <circle cx="368" cy="84" r="5" fill="#059669"/>
+    <text x="368" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#064E3B">跨工序全局最优峰 M_J* (良率 96.5%)</text>
+
+    <!-- Trajectory 1: Cold start -> Local Peak via Expert Soft Prior -->
+    <path d="M 65 186 Q 125 184, 178 177" fill="none" stroke="#4F46E5" stroke-width="2.4" marker-end="url(#e-ind)"/>
+    <text x="95" y="173" font-size="9.5" font-weight="600" fill="#4338CA">① 软先验极速收敛</text>
+
+    <!-- Trajectory 2: Orthogonal Residual Probe escaping local peak into Omega! -->
+    <path d="M 189 172 C 235 135, 295 102, 360 86" fill="none" stroke="#D97706" stroke-width="2.6" stroke-dasharray="5 3" marker-end="url(#e-amb)"/>
+    <text x="242" y="114" font-size="10" font-weight="700" fill="#B45309">② 残差 Δ 正交探针突破部门墙重塌缩</text>
+
+    <text x="14" y="244" font-size="10.5" fill="#334155">核心机制：因为底层 Ω 未按专家初始视野裁剪，先验锁定下限后，残差搜索自动拉入前道制浆与后道叠层。</text>
+  </g>
+
+  <!-- Bottom Right: Organizational De-bottlenecking (In-the-Loop vs On-the-Loop) -->
+  <g transform="translate(622, 386)">
+    <rect x="0" y="0" width="518" height="224" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="14" y="22" font-size="12" font-weight="700" fill="#1E293B">2. 组织去瓶颈：从“驻场同步锁死 (In-the-Loop)”到“母模型异步铸造 (On-the-Loop)”</text>
+
+    <!-- Quantitative Bar / Curve Comparison of Expert Hours per Factory -->
+    <line x1="62" y1="168" x2="486" y2="168" stroke="#475569" stroke-width="1.3"/>
+    <line x1="62" y1="168" x2="62" y2="46" stroke="#475569" stroke-width="1.3"/>
+    <text x="56" y="56" text-anchor="end" font-size="9" fill="#64748B">专家人天</text>
+    <text x="486" y="183" text-anchor="end" font-size="9.5" fill="#475569">规模化交付工厂数量 (第 1 厂 → 第 100 厂)</text>
+
+    <!-- Traditional Consulting Linear Ceiling -->
+    <line x1="72" y1="68" x2="476" y2="68" stroke="#E11D48" stroke-width="2.2" stroke-dasharray="6 3"/>
+    <text x="275" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="#BE123C">传统模式：每厂均需 3 名专家驻场 2~3 个月（100 厂卡死在 300 名专家产能）</text>
+
+    <!-- On-the-Loop Mother Model Curve -->
+    <path d="M 72 72 Q 135 148, 476 162" fill="none" stroke="#059669" stroke-width="3"/>
+    <circle cx="72" cy="72" r="4.5" fill="#4F46E5"/>
+    <text x="82" y="88" font-size="9.5" font-weight="600" fill="#312E81">首厂：专家将归约树与算子编码入母模型</text>
+
+    <circle cx="215" cy="144" r="4.5" fill="#D97706"/>
+    <text x="223" y="138" font-size="9.5" font-weight="600" fill="#B45309">遇跨厂未见新型死锁(&lt;5%)：专家异步点拨 2h → 轨迹即刻蒸馏回母模型</text>
+
+    <circle cx="476" cy="162" r="4.5" fill="#059669"/>
+    <text x="382" y="156" font-size="10" font-weight="700" fill="#065F46">第 N 厂：95%+ 母模型全自动内圈复现</text>
+
+    <rect x="14" y="192" width="490" height="22" rx="4" fill="#ECFDF5"/>
+    <text x="259" y="207" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">专家每出手点拨一次，都在永久消灭未来同类问题再次需要人工介入的可能</text>
+  </g>
+</svg>

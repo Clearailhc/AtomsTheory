@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 680" width="100%" height="100%" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr-ind" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arr-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <linearGradient id="plane-aps" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="plane-yield" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1180" height="680" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Title -->
+  <text x="590" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#0F172A">高维全要素空间 Ω 到业务模型 M_J 的实证几何对比：连续氧化铝（高度重叠）vs 离散制造（正交低维切片）</text>
+  <text x="590" y="55" text-anchor="middle" font-size="12.5" fill="#475569">左侧连续工业管网固定、DCS集中，Ω 与 ACM/Stroma 计算层近乎 1:1 重合；右侧离散企业要素跨介质散落且批次裂变，不同业务模型仅是穿过 Ω 的低维截面</text>
+
+  <!-- ==================== LEFT PANEL: CONTINUOUS ALUMINA (Ω ≈ M_J OVERLAP) ==================== -->
+  <rect x="22" y="72" width="416" height="586" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+  <rect x="22" y="72" width="416" height="36" rx="12" fill="#EEF2FF"/>
+  <rect x="22" y="96" width="416" height="12" fill="#EEF2FF"/>
+  <text x="230" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#312E81">连续生产特例（氧化铝溶出—蒸发）：Ω ≈ M_J 紧贴重叠</text>
+
+  <!-- Overlapping Outer Shell (M_J: ACM + Stroma) wrapping tightly around Inner Physical Pipeline (Omega) -->
+  <!-- Outer M_J Envelope -->
+  <rect x="42" y="126" width="376" height="328" rx="18" fill="#EEF2FF" fill-opacity="0.55" stroke="#4F46E5" stroke-width="2" stroke-dasharray="6 3"/>
+  <text x="58" y="147" font-size="11.5" font-weight="700" fill="#4338CA">外层包络 M_J：ACM 稳态机理衡算 + Stroma 动态演化表征</text>
+
+  <!-- Inner Physical Space Omega (almost exact same boundary!) -->
+  <rect x="52" y="156" width="356" height="286" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+  <text x="66" y="176" font-size="11.5" font-weight="700" fill="#0369A1">内层全要素空间 Ω：固定物理管道 + 集中 DCS 秒级时序</text>
+
+  <!-- Actual Alumina Process Pipeline Schematic inside -->
+  <!-- Node 1: Slurry Feed -->
+  <rect x="66" y="196" width="88" height="54" rx="6" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="110" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0C4A6E">原矿浆进料</text>
+  <text x="110" y="232" text-anchor="middle" font-size="10.5" fill="#334155">流量 F_in(t)</text>
+  <text x="110" y="245" text-anchor="middle" font-size="10" fill="#0284C7">化验 SiO₂%, α_k</text>
+
+  <line x1="154" y1="223" x2="180" y2="223" stroke="#0284C7" stroke-width="2.5" marker-end="url(#arr-sky)"/>
+
+  <!-- Node 2: Multi-stage Preheaters -->
+  <rect x="184" y="190" width="106" height="66" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.6"/>
+  <text x="237" y="210" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312E81">多级预热换热器</text>
+  <text x="237" y="226" text-anchor="middle" font-size="10.5" fill="#334155">进出口 T₁..T₅, P</text>
+  <text x="237" y="242" text-anchor="middle" font-size="10" font-weight="600" fill="#B45309">隐状态: 结垢 δ(t), K(t)</text>
+
+  <line x1="290" y1="223" x2="314" y2="223" stroke="#0284C7" stroke-width="2.5" marker-end="url(#arr-sky)"/>
+
+  <!-- Node 3: Digestion Reactor -->
+  <rect x="318" y="196" width="78" height="54" rx="6" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="357" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0C4A6E">高温溶出器</text>
+  <text x="357" y="232" text-anchor="middle" font-size="10.5" fill="#334155">245–260°C</text>
+  <text x="357" y="245" text-anchor="middle" font-size="10" fill="#059669">溶出率 η</text>
+
+  <!-- Downward pipe to Evaporator -->
+  <path d="M 357 250 L 357 282 L 294 282" fill="none" stroke="#0284C7" stroke-width="2.5" marker-end="url(#arr-sky)"/>
+
+  <!-- PID Steam Loop Feedback visual -->
+  <path d="M 237 256 L 237 282" fill="none" stroke="#D97706" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <rect x="70" y="268" width="220" height="48" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="180" y="287" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">蒸发器组 &amp; 新蒸汽 PID 控制回路</text>
+  <text x="180" y="304" text-anchor="middle" font-size="10.5" fill="#78350F">蒸汽阀开度 u(t) · 汽水比 · 清洗停机窗口</text>
+
+  <!-- Mini quantitative plot inside Alumina: ACM Steady-State vs Stroma Dynamic Fouling Curve -->
+  <rect x="66" y="328" width="328" height="102" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="78" y="345" font-size="10.5" font-weight="700" fill="#1E293B">同一拓扑上的双表征计算（传热系数衰减与稳态基准）：</text>
+  <!-- Axes -->
+  <line x1="88" y1="414" x2="374" y2="414" stroke="#64748B" stroke-width="1.2"/>
+  <line x1="88" y1="414" x2="88" y2="356" stroke="#64748B" stroke-width="1.2"/>
+  <text x="82" y="365" text-anchor="end" font-size="9.5" fill="#64748B">K</text>
+  <text x="374" y="425" text-anchor="end" font-size="9.5" fill="#64748B">运行天数 t (d)</text>
+  <!-- ACM Steady-state design baseline -->
+  <line x1="88" y1="366" x2="370" y2="366" stroke="#4F46E5" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="366" y="362" text-anchor="end" font-size="9.5" font-weight="600" fill="#4F46E5">ACM 稳态机理衡算基准</text>
+  <!-- Noisy raw DCS points -->
+  <circle cx="105" cy="369" r="2" fill="#94A3B8"/><circle cx="135" cy="373" r="2" fill="#94A3B8"/>
+  <circle cx="165" cy="360" r="2.5" fill="#EF4444"/><text x="171" y="359" font-size="8.5" fill="#EF4444">坏表剔除</text>
+  <circle cx="195" cy="382" r="2" fill="#94A3B8"/><circle cx="235" cy="390" r="2" fill="#94A3B8"/>
+  <circle cx="275" cy="399" r="2" fill="#94A3B8"/><circle cx="315" cy="407" r="2" fill="#94A3B8"/>
+  <!-- Stroma dynamic fouling trajectory -->
+  <path d="M 90 367 Q 210 378, 355 411" fill="none" stroke="#059669" stroke-width="2.4"/>
+  <text x="245" y="409" font-size="9.5" font-weight="700" fill="#059669">Stroma 动态反演 K(t)</text>
+
+  <!-- Quantitative Structural Diagnostics Footer (Left) -->
+  <g transform="translate(42, 468)">
+    <rect x="0" y="0" width="376" height="172" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="14" y="22" font-size="12" font-weight="700" fill="#0F172A">为什么氧化铝中 Ω 与 M_J 高度重叠？</text>
+    <text x="14" y="46" font-size="11" fill="#334155">• <tspan font-weight="700" fill="#312E81">物理拓扑自由度 = 1</tspan>：管道焊死唯一流向，无批次拆分与合流</text>
+    <text x="14" y="69" font-size="11" fill="#334155">• <tspan font-weight="700" fill="#312E81">数据集中度 &gt; 90%</tspan>：上万秒级点位同处一套 DCS，时标天然连续</text>
+    <text x="14" y="92" font-size="11" fill="#334155">• <tspan font-weight="700" fill="#312E81">人造调度规则 ≈ 0</tspan>：状态转移几乎全由连续热力学与动力学支配</text>
+    <text x="14" y="115" font-size="11" fill="#334155">• <tspan font-weight="700" fill="#312E81">塌缩维度比 ≈ 1 : 1</tspan>：可见要素空间直接映射为 ACM(稳态) 或</text>
+    <text x="24" y="133" font-size="11" fill="#334155">Stroma(动态) 节点，无需跨视角大幅裁剪，故单层建模即可闭环</text>
+    <rect x="14" y="143" width="348" height="20" rx="4" fill="#EEF2FF"/>
+    <text x="188" y="157" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338CA">结论：连续生产是通论在固定拓扑与集中观测下的低自由度特例</text>
+  </g>
+
+
+  <!-- ==================== RIGHT PANEL: DISCRETE MANUFACTURING (dim(Ω) >> dim(M_J)) ==================== -->
+  <rect x="456" y="72" width="702" height="586" rx="12" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
+  <rect x="456" y="72" width="702" height="36" rx="12" fill="#F0F9FF"/>
+  <rect x="456" y="96" width="702" height="12" fill="#F0F9FF"/>
+  <text x="807" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#0C4A6E">离散制造通态（多工序元器件/织带/整机）：庞大异构空间 Ω ≫ 低维有向切片 M_J</text>
+
+  <!-- 3D Isometric High-Dimensional Cube Omega (Top Center of Right Panel) -->
+  <!-- Isometric Cube Back & Outer Frame -->
+  <g transform="translate(476, 118)">
+    <!-- Cube Wireframe Polygon -->
+    <polygon points="330,8 630,68 630,256 330,316 30,256 30,68" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6"/>
+    <line x1="330" y1="8" x2="330" y2="196" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="330" y1="196" x2="30" y2="256" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="330" y1="196" x2="630" y2="256" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="30" y1="68" x2="330" y2="128" stroke="#94A3B8" stroke-width="1.2"/>
+    <line x1="630" y1="68" x2="330" y2="128" stroke="#94A3B8" stroke-width="1.2"/>
+    <line x1="330" y1="128" x2="330" y2="316" stroke="#94A3B8" stroke-width="1.2"/>
+
+    <!-- Cube Badge -->
+    <rect x="208" y="0" width="244" height="22" rx="11" fill="#1E293B"/>
+    <text x="330" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">工厂高维全要素空间 Ω（未裁剪全量细粒度要素）</text>
+
+    <!-- Slicing Plane 1 (Horizontal Blue Parallelogram inside Cube -> APS Slice) -->
+    <polygon points="62,135 330,82 598,135 330,188" fill="url(#plane-aps)" stroke="#0284C7" stroke-width="2"/>
+    <text x="122" y="135" font-size="10.5" font-weight="700" fill="#0369A1">水平切割面 P₁：运营排产视角</text>
+
+    <!-- Slicing Plane 2 (Vertical Diagonal Green Plane inside Cube -> Process Yield Slice) -->
+    <polygon points="348,32 565,86 565,244 348,292" fill="url(#plane-yield)" stroke="#059669" stroke-width="2"/>
+    <text x="456" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">正交竖切面 P₂：工序良率视角</text>
+
+    <!-- Concrete Domain Factor Nodes scattered in 3D Omega Cube -->
+    <!-- Left-Upper Operational Factors (on Plane P1) -->
+    <circle cx="145" cy="112" r="5" fill="#0284C7"/>
+    <text x="145" y="101" text-anchor="middle" font-size="10" font-weight="600" fill="#0C4A6E">SAP订单交期/BOM</text>
+
+    <circle cx="235" cy="148" r="5" fill="#0284C7"/>
+    <text x="225" y="164" text-anchor="middle" font-size="10" font-weight="600" fill="#0C4A6E">排产员本地色差Excel</text>
+
+    <circle cx="135" cy="170" r="5" fill="#0284C7"/>
+    <text x="135" y="186" text-anchor="middle" font-size="10" fill="#334155">7天库龄&amp;换模矩阵</text>
+
+    <!-- Uncollapsed background tables in Omega (kept, not prematurely deleted!) -->
+    <circle cx="88" cy="88" r="3.5" fill="#94A3B8"/>
+    <text x="92" y="78" font-size="9.5" fill="#64748B">中台 3000+ 异构源表指针</text>
+    <circle cx="195" cy="235" r="4" fill="#94A3B8"/>
+    <text x="195" y="252" text-anchor="middle" font-size="9.5" fill="#64748B">供应商在途波动 &amp; 设备维修台账</text>
+
+    <!-- INTERSECTION LINE (Shared Bridge Factors on BOTH P1 and P2!) -->
+    <line x1="348" y1="85" x2="348" y2="188" stroke="#D97706" stroke-width="3" stroke-dasharray="4 2"/>
+    <circle cx="348" cy="136" r="6.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.5"/>
+    <text x="336" y="128" text-anchor="end" font-size="10" font-weight="700" fill="#B45309">多对多批次裂变谱系 &amp; 实时产能/良率折损</text>
+
+    <!-- Right-Side Concrete Process & Batch Genealogy Tree inside Omega (on Plane P2) -->
+    <!-- Split Genealogy Tree: B1 -> B1.1, B1.2 -> P41.x -->
+    <circle cx="395" cy="112" r="4.5" fill="#059669"/>
+    <text x="395" y="99" text-anchor="middle" font-size="9.5" font-weight="600" fill="#064E3B">母浆B1(存放时长/粘度)</text>
+
+    <circle cx="468" cy="142" r="5" fill="#059669"/>
+    <text x="478" y="131" font-size="9.5" font-weight="600" fill="#064E3B">流延刀高u_k &amp; 18箱纸单膜厚30μm</text>
+
+    <circle cx="452" cy="186" r="4.5" fill="#059669"/>
+    <text x="452" y="201" text-anchor="middle" font-size="9.5" fill="#065F46">子卷B1.1/B1.2 (400→60批漏斗)</text>
+
+    <circle cx="536" cy="176" r="4.5" fill="#059669"/>
+    <text x="536" y="191" text-anchor="middle" font-size="9.5" fill="#064E3B">叠层压力 → 15点电测NG</text>
+
+    <circle cx="515" cy="236" r="4" fill="#6366F1"/>
+    <text x="515" y="251" text-anchor="middle" font-size="9.5" fill="#4338CA">车间梅雨湿度(&gt;70%作用域)</text>
+
+    <!-- Genealogy split lines inside P2 -->
+    <line x1="395" y1="112" x2="468" y2="142" stroke="#059669" stroke-width="1.5"/>
+    <line x1="395" y1="112" x2="452" y2="186" stroke="#059669" stroke-width="1.5"/>
+    <line x1="468" y1="142" x2="536" y2="176" stroke="#059669" stroke-width="1.5"/>
+    <line x1="452" y1="186" x2="536" y2="176" stroke="#059669" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <line x1="145" y1="112" x2="235" y2="148" stroke="#0284C7" stroke-width="1.4"/>
+    <line x1="235" y1="148" x2="348" y2="136" stroke="#0284C7" stroke-width="1.4"/>
+    <line x1="348" y1="136" x2="395" y2="112" stroke="#D97706" stroke-width="1.6"/>
+  </g>
+
+  <!-- Collapse Projection Arrows from Cube down to Two Concrete Low-D Execution Slices -->
+  <line x1="635" y1="392" x2="615" y2="442" stroke="#0284C7" stroke-width="2.5" marker-end="url(#arr-sky)"/>
+  <text x="542" y="422" font-size="10.5" font-weight="700" fill="#0369A1">宏观折叠塌缩 P₁</text>
+
+  <line x1="975" y1="392" x2="995" y2="442" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-em)"/>
+  <text x="998" y="422" font-size="10.5" font-weight="700" fill="#047857">微观谱系展开 P₂</text>
+
+  <!-- Golden feedback return arrow in center -->
+  <path d="M 807 495 L 807 412" fill="none" stroke="#D97706" stroke-width="2.2" stroke-dasharray="4 2" marker-end="url(#arr-amb)"/>
+  <text x="807" y="432" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">Δ_A / Δ_Y 回写点亮 Ω</text>
+
+  <!-- ==================== LOWER LEFT OF RIGHT PANEL: SLICE M_J1 (APS DSL + GANTT) ==================== -->
+  <g transform="translate(472, 448)">
+    <rect x="0" y="0" width="322" height="192" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.8"/>
+    <text x="12" y="21" font-size="12" font-weight="700" fill="#0C4A6E">低维切片 M_J1：排产协同模型 (约束DSL + 求解器)</text>
+    <text x="12" y="38" font-size="10" fill="#0369A1">• 流延/叠层微观物理被折叠为：[周期 N(4.2h,0.4²), 合格率94%]</text>
+
+    <!-- Concrete Mini Gantt & DSL Constraint Visualization -->
+    <rect x="12" y="48" width="298" height="84" rx="6" fill="#FFFFFF" stroke="#BAE6FD"/>
+    <text x="20" y="65" font-size="10" font-weight="600" fill="#334155">M1机:</text>
+    <rect x="56" y="54" width="76" height="15" rx="3" fill="#38BDF8"/><text x="94" y="65" text-anchor="middle" font-size="9.5" fill="#FFFFFF">单#101 浅带</text>
+    <rect x="135" y="54" width="64" height="15" rx="3" fill="#0284C7"/><text x="167" y="65" text-anchor="middle" font-size="9.5" fill="#FFFFFF">单#105 合单</text>
+    <rect x="203" y="54" width="26" height="15" rx="2" fill="#FDE68A" stroke="#F59E0B"/><text x="216" y="65" text-anchor="middle" font-size="8.5" fill="#92400E">换模</text>
+    <rect x="233" y="54" width="66" height="15" rx="3" fill="#6366F1"/><text x="266" y="65" text-anchor="middle" font-size="9.5" fill="#FFFFFF">单#109 深带</text>
+
+    <text x="20" y="90" font-size="10" font-weight="600" fill="#334155">M2机:</text>
+    <rect x="56" y="79" width="44" height="15" rx="3" fill="#FEE2E2" stroke="#EF4444" stroke-dasharray="2 2"/>
+    <text x="78" y="90" text-anchor="middle" font-size="8.5" font-weight="600" fill="#DC2626">缺辅料禁排</text>
+    <rect x="104" y="79" width="112" height="15" rx="3" fill="#0EA5E9"/><text x="160" y="90" text-anchor="middle" font-size="9.5" fill="#FFFFFF">单#103 齐套放行</text>
+    <!-- 7-day inventory redline -->
+    <line x1="252" y1="50" x2="252" y2="128" stroke="#E11D48" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="255" y="122" font-size="8.5" font-weight="700" fill="#BE123C">7天库龄红线</text>
+    <text x="20" y="118" font-size="9.5" font-family="monospace" fill="#0369A1">DSL: kit_ready(o)=1 ∧ Δcolor(i,j)≤τ ∧ age≤7d</text>
+
+    <text x="12" y="152" font-size="10.5" fill="#1E293B">仅提取 Ω 中 ~15 个宏观订单/产能/规则维度求解；</text>
+    <text x="12" y="170" font-size="10.5" fill="#0369A1" font-weight="600">彻底屏蔽刮刀微米级参数，避免求解器维度爆炸。</text>
+  </g>
+
+  <!-- ==================== LOWER RIGHT OF RIGHT PANEL: SLICE M_J2 (PROCESS GREYBOX + R2R) ==================== -->
+  <g transform="translate(820, 448)">
+    <rect x="0" y="0" width="322" height="192" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+    <text x="12" y="21" font-size="12" font-weight="700" fill="#064E3B">低维切片 M_J2：流延良率模型 (谱系灰盒 + R2R)</text>
+    <text x="12" y="38" font-size="10" fill="#047857">• 商业订单被折叠为给定批次输入；微观展开控制→量测→良率</text>
+
+    <!-- Concrete Response Curve: Blade Gap + Viscosity -> 30um Film Thickness -> 15-pt Yield -->
+    <rect x="12" y="48" width="298" height="84" rx="6" fill="#FFFFFF" stroke="#A7F3D0"/>
+    <line x1="40" y1="118" x2="294" y2="118" stroke="#64748B" stroke-width="1.2"/>
+    <line x1="40" y1="118" x2="40" y2="56" stroke="#64748B" stroke-width="1.2"/>
+    <text x="36" y="66" text-anchor="end" font-size="8.5" fill="#64748B">良率</text>
+    <text x="294" y="128" text-anchor="end" font-size="8.5" fill="#64748B">膜厚 (目标 30μm)</text>
+    <!-- Target 30um window -->
+    <rect x="142" y="56" width="46" height="62" fill="#D1FAE5" fill-opacity="0.7"/>
+    <line x1="165" y1="56" x2="165" y2="118" stroke="#059669" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <text x="165" y="65" text-anchor="middle" font-size="8.5" font-weight="700" fill="#065F46">30±0.8μm</text>
+    <!-- Curve 1: Normal viscosity scope -->
+    <path d="M 52 110 Q 165 54, 280 108" fill="none" stroke="#059669" stroke-width="2.2"/>
+    <text x="250" y="82" font-size="8.5" font-weight="600" fill="#059669">常规浆料(存放&lt;8h)</text>
+    <!-- Curve 2: High viscosity / aged slurry scope -->
+    <path d="M 52 114 Q 140 78, 265 115" fill="none" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4 2"/>
+    <text x="95" y="80" font-size="8.5" font-weight="600" fill="#B45309">陈化浆料(&gt;12h)前馈移位</text>
+
+    <text x="12" y="152" font-size="10.5" fill="#1E293B">展开制浆粘度前馈 + 流延刀高 R2R → 15点电测良率；</text>
+    <text x="12" y="170" font-size="10.5" fill="#047857" font-weight="600">算出实时良率与换刀窗口经交线同步刷新左侧排产 M_J1！</text>
+  </g>
+</svg>

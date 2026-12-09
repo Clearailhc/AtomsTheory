@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 640" width="100%" height="100%" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="m-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="m-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <linearGradient id="mother-core" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#3730A3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1180" height="640" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Header -->
+  <text x="590" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#0F172A">全要素母模型 M_mother 实证复利图谱：跨厂脱敏蒸馏、原语同构迁移与三重指数乘数</text>
+  <text x="590" y="55" text-anchor="middle" font-size="12.5" fill="#475569">原始生产数值驻留厂内；跨厂提炼物理/运营原语并强化训练双循环轨迹权重，把前厂昂贵的“慢外圈探索”变成后厂首日的“快内圈先验”</text>
+
+  <!-- ==================== LEFT PANEL: CONCRETE CROSS-FACTORY & CROSS-INDUSTRY TRANSFER ==================== -->
+  <rect x="22" y="72" width="668" height="546" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+
+  <!-- Top: Mother Model Dual-Core -->
+  <g transform="translate(38, 88)">
+    <rect x="0" y="0" width="636" height="142" rx="10" fill="url(#mother-core)"/>
+    <text x="318" y="24" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">全要素母模型 M_mother（跨行业共享元空间 Ω_meta + 双循环轨迹 RL/SFT 强化权重）</text>
+
+    <!-- Sub-core 1: Meta-Space Primitives -->
+    <rect x="14" y="36" width="302" height="94" rx="6" fill="#FFFFFF" fill-opacity="0.12" stroke="#818CF8"/>
+    <text x="24" y="55" font-size="11.5" font-weight="700" fill="#E0E7FF">结构化元空间 Ω_meta（跨行业工业原语库）：</text>
+    <text x="24" y="74" font-size="10.5" fill="#C7D2FE">• 连续热质原语：换热结垢 S 型相变拐点、物料能量守恒清洗</text>
+    <text x="24" y="92" font-size="10.5" fill="#C7D2FE">• 涂布成膜原语：流体粘度×刮刀/模头间隙→膜厚+前馈/R2R耦合</text>
+    <text x="24" y="110" font-size="10.5" fill="#C7D2FE">• 离散调度原语：批次拆分合流谱系、齐套/换模/库龄声明式 DSL</text>
+
+    <!-- Sub-core 2: Policy & Compiler Weights -->
+    <rect x="328" y="36" width="294" height="94" rx="6" fill="#FFFFFF" fill-opacity="0.12" stroke="#818CF8"/>
+    <text x="338" y="55" font-size="11.5" font-weight="700" fill="#E0E7FF">参数化认知与编译策略权重（内化专家直觉）：</text>
+    <text x="338" y="74" font-size="10.5" fill="#C7D2FE">• 异构表语义嗅探：从 3000+ 表头自动重建批次漏斗断点</text>
+    <text x="338" y="92" font-size="10.5" fill="#C7D2FE">• 多表征有向编译：自动按任务编译 ACM/Stroma/DSL/灰盒</text>
+    <text x="338" y="110" font-size="10.5" fill="#C7D2FE">• 最小代价外圈设计：高 VoI 反例提问生成与同源拆分实验</text>
+  </g>
+
+  <!-- Distillation Upward Channels & Isomorphic Projection Downward Channel -->
+  <line x1="122" y1="358" x2="122" y2="234" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#m-up)"/>
+  <line x1="286" y1="358" x2="286" y2="234" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#m-up)"/>
+  <line x1="448" y1="358" x2="448" y2="234" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#m-up)"/>
+  <line x1="594" y1="230" x2="594" y2="354" stroke="#059669" stroke-width="2.8" marker-end="url(#m-down)"/>
+
+  <!-- Distillation Content Pills in Middle Zone -->
+  <rect x="44" y="254" width="156" height="58" rx="6" fill="#EEF2FF" stroke="#A5B4FC"/>
+  <text x="122" y="273" text-anchor="middle" font-size="10" font-weight="700" fill="#312E81">↑ 蒸馏 ① 氧化铝轨迹</text>
+  <text x="122" y="290" text-anchor="middle" font-size="9.5" fill="#4338CA">高硅结疤无量纲拐点</text>
+  <text x="122" y="304" text-anchor="middle" font-size="9.5" fill="#4338CA">守恒剔除坏表策略</text>
+
+  <rect x="208" y="254" width="156" height="58" rx="6" fill="#EEF2FF" stroke="#A5B4FC"/>
+  <text x="286" y="273" text-anchor="middle" font-size="10" font-weight="700" fill="#312E81">↑ 蒸馏 ② 流延良率轨迹</text>
+  <text x="286" y="290" text-anchor="middle" font-size="9.5" fill="#4338CA">陈化粘度前馈+R2R结构</text>
+  <text x="286" y="304" text-anchor="middle" font-size="9.5" fill="#4338CA">半截断链批次校准法</text>
+
+  <rect x="370" y="254" width="156" height="58" rx="6" fill="#EEF2FF" stroke="#A5B4FC"/>
+  <text x="448" y="273" text-anchor="middle" font-size="10" font-weight="700" fill="#312E81">↑ 蒸馏 ③ 排产伴飞轨迹</text>
+  <text x="448" y="290" text-anchor="middle" font-size="9.5" fill="#4338CA">OEE→换模齐套归约树</text>
+  <text x="448" y="304" text-anchor="middle" font-size="9.5" fill="#4338CA">Δ_A 反例挖本地暗表法</text>
+
+  <rect x="534" y="254" width="138" height="58" rx="6" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5"/>
+  <text x="603" y="273" text-anchor="middle" font-size="10" font-weight="700" fill="#065F46">↓ 原语同构投射</text>
+  <text x="603" y="290" text-anchor="middle" font-size="9.5" fill="#047857">跨行业映射结构先验</text>
+  <text x="603" y="304" text-anchor="middle" font-size="9.5" fill="#047857">直接跳过盲目外圈</text>
+
+  <!-- Data Privacy Firewall Line -->
+  <line x1="36" y1="334" x2="674" y2="334" stroke="#E11D48" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <rect x="218" y="324" width="268" height="20" rx="10" fill="#FFF1F2" stroke="#FDA4AF"/>
+  <text x="352" y="338" text-anchor="middle" font-size="10" font-weight="700" fill="#BE123C">🔒 数据安全红线：客户原始工况数值与订单明细不出厂</text>
+
+  <!-- Bottom: 3 Proven Factories + 1 Cross-Industry Target Factory -->
+  <g transform="translate(38, 360)">
+    <!-- Factory 1 -->
+    <rect x="0" y="0" width="148" height="136" rx="8" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="74" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">氧化铝厂私有 Ω_1</text>
+    <text x="74" y="38" text-anchor="middle" font-size="10" fill="#4F46E5" font-weight="600">ACM稳态 + Stroma动态</text>
+    <text x="10" y="60" font-size="9.5" fill="#475569">• 溶出能效提升</text>
+    <text x="10" y="78" font-size="9.5" fill="#475569">• 蒸发器结垢清洗窗口</text>
+    <text x="10" y="96" font-size="9.5" fill="#475569">• 全线蒸汽热平衡</text>
+    <text x="10" y="120" font-size="9" fill="#64748B">本地保留：DCS秒级原表</text>
+
+    <!-- Factory 2 -->
+    <rect x="158" y="0" width="152" height="136" rx="8" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="234" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">电子元器件厂 Ω_2</text>
+    <text x="234" y="38" text-anchor="middle" font-size="10" fill="#059669" font-weight="600">谱系灰盒 + R2R/前馈</text>
+    <text x="168" y="60" font-size="9.5" fill="#475569">• 制浆→流延30μm膜厚</text>
+    <text x="168" y="78" font-size="9.5" fill="#475569">• 备片→叠层→15点电测</text>
+    <text x="168" y="96" font-size="9.5" fill="#475569">• 联动车间换刀排程</text>
+    <text x="168" y="120" font-size="9" fill="#64748B">本地保留：配方与批次表</text>
+
+    <!-- Factory 3 -->
+    <rect x="320" y="0" width="148" height="136" rx="8" fill="#F8FAFC" stroke="#94A3B8"/>
+    <text x="394" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">织带/整机厂 Ω_3</text>
+    <text x="394" y="38" text-anchor="middle" font-size="10" fill="#0284C7" font-weight="600">声明式约束DSL + 求解器</text>
+    <text x="330" y="60" font-size="9.5" fill="#475569">• 机台合单与色差排产</text>
+    <text x="330" y="78" font-size="9.5" fill="#475569">• 数十节点齐套卡边预警</text>
+    <text x="330" y="96" font-size="9.5" fill="#475569">• 重塌缩产销存库龄控制</text>
+    <text x="330" y="120" font-size="9" fill="#64748B">本地保留：ERP订单库存</text>
+
+    <!-- Target Cross-Industry Factory N -->
+    <rect x="478" y="0" width="158" height="136" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+    <text x="557" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#064E3B">新行业：锂电极片厂 Ω_N</text>
+    <text x="557" y="38" text-anchor="middle" font-size="10" fill="#059669" font-weight="700">跨界原语首日热启动!</text>
+    <text x="488" y="59" font-size="9.5" fill="#065F46">• 复用流延成膜原语→</text>
+    <text x="494" y="74" font-size="9.5" font-weight="600" fill="#047857">狭缝涂布面密度控制</text>
+    <text x="488" y="93" font-size="9.5" fill="#065F46">• 复用换线齐套DSL→</text>
+    <text x="494" y="108" font-size="9.5" font-weight="600" fill="#047857">涂布—辊压分切排产</text>
+    <text x="488" y="125" font-size="9" font-weight="700" fill="#059669">外圈探索减少 80%+</text>
+  </g>
+
+  <!-- Concrete Isomorphic Variable Mapping Strip at Bottom Left -->
+  <rect x="38" y="508" width="636" height="94" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="52" y="528" font-size="11.5" font-weight="700" fill="#1E293B">跨行业物理与运营原语同构映射实例（为什么母模型跨行业依然成立）：</text>
+  <text x="52" y="549" font-size="10.5" fill="#334155">• <tspan font-weight="700" fill="#059669">成膜涂布同构</tspan>：[MLCC流延：浆料陈化粘度 × 刮刀高度 → 30μm干膜厚]  ≅  [锂电极片：合浆固含量 × 模头唇口间隙 → 极片面密度]</text>
+  <text x="52" y="569" font-size="10.5" fill="#334155">• <tspan font-weight="700" fill="#4F46E5">结垢衰减同构</tspan>：[氧化铝蒸发器：高硅结疤致传热系数 K(t) 衰减与清洗窗口]  ≅  [石化裂解炉：炉管结焦热阻上升与烧焦清焦周期]</text>
+  <text x="52" y="589" font-size="10.5" fill="#334155">• <tspan font-weight="700" fill="#0284C7">离散调度同构</tspan>：[织带车间：纱线色差禁混排 + 7天库龄 + 换带周期 DSL]  ≅  [注塑/SMT整机：模具切换矩阵 + 湿敏元件寿命 + 齐套DSL]</text>
+
+
+  <!-- ==================== RIGHT PANEL: QUANTITATIVE STEP-DOWN OF DELIVERY COST ==================== -->
+  <rect x="706" y="72" width="452" height="546" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="932" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">三重乘数实效：单业务外圈交互轮次与交付周期坍缩</text>
+
+  <!-- Step-down Bar/Curve Chart -->
+  <g transform="translate(736, 128)">
+    <!-- Axes -->
+    <line x1="44" y1="264" x2="402" y2="264" stroke="#475569" stroke-width="1.4"/>
+    <line x1="44" y1="264" x2="44" y2="16" stroke="#475569" stroke-width="1.4"/>
+    <text x="38" y="28" text-anchor="end" font-size="9.5" fill="#64748B">15轮</text>
+    <text x="38" y="108" text-anchor="end" font-size="9.5" fill="#64748B">10轮</text>
+    <text x="38" y="186" text-anchor="end" font-size="9.5" fill="#64748B">5轮</text>
+    <text x="38" y="264" text-anchor="end" font-size="9.5" fill="#64748B">0</text>
+
+    <!-- Traditional Baseline Line -->
+    <line x1="44" y1="44" x2="396" y2="44" stroke="#E11D48" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <text x="394" y="36" text-anchor="end" font-size="10" font-weight="700" fill="#BE123C">传统定制交付：每厂每场景均需 12~15+ 轮拉锯 (2~3个月)</text>
+
+    <!-- Bar 1: Factory 1, Task 1 (Cold Start) -->
+    <rect x="64" y="64" width="56" height="200" rx="4" fill="#6366F1"/>
+    <text x="92" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="#312E81">~12 轮</text>
+    <text x="92" y="165" text-anchor="middle" font-size="9.5" fill="#FFFFFF" font-weight="600">4~6 周</text>
+    <text x="92" y="282" text-anchor="middle" font-size="10" font-weight="600" fill="#1E293B">首厂首业务</text>
+    <text x="92" y="296" text-anchor="middle" font-size="9" fill="#64748B">(如首做排产)</text>
+
+    <!-- Bar 2: Multiplier 1 - Same Factory, Task 2/3 (Re-collapse from Omega_1) -->
+    <rect x="152" y="232" width="56" height="32" rx="4" fill="#0284C7"/>
+    <text x="180" y="224" text-anchor="middle" font-size="10" font-weight="700" fill="#0369A1">1~2 轮</text>
+    <text x="180" y="252" text-anchor="middle" font-size="9.5" fill="#FFFFFF" font-weight="700">3~5天</text>
+    <text x="180" y="282" text-anchor="middle" font-size="10" font-weight="600" fill="#0369A1">同厂第2业务</text>
+    <text x="180" y="296" text-anchor="middle" font-size="9" fill="#64748B">(乘数①重塌缩库存)</text>
+
+    <!-- Bar 3: Multiplier 2 - Same Industry Factory 5~10 -->
+    <rect x="240" y="226" width="56" height="38" rx="4" fill="#059669"/>
+    <text x="268" y="218" text-anchor="middle" font-size="10" font-weight="700" fill="#065F46">1~2 轮</text>
+    <text x="268" y="249" text-anchor="middle" font-size="9.5" fill="#FFFFFF" font-weight="700">1~2周</text>
+    <text x="268" y="282" text-anchor="middle" font-size="10" font-weight="600" fill="#065F46">同业第 10 厂</text>
+    <text x="268" y="296" text-anchor="middle" font-size="9" fill="#64748B">(乘数②外圈转内圈)</text>
+
+    <!-- Bar 4: Multiplier 3 - Cross-Industry New Factory -->
+    <rect x="328" y="202" width="56" height="62" rx="4" fill="#10B981"/>
+    <text x="356" y="194" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">3~4 轮</text>
+    <text x="356" y="237" text-anchor="middle" font-size="9.5" fill="#FFFFFF" font-weight="700">2~3周</text>
+    <text x="356" y="282" text-anchor="middle" font-size="10" font-weight="600" fill="#047857">跨行业新厂</text>
+    <text x="356" y="296" text-anchor="middle" font-size="9" fill="#64748B">(乘数③原语同构)</text>
+  </g>
+
+  <!-- Concrete Mechanism Summary Cards Below Chart -->
+  <g transform="translate(724, 444)">
+    <rect x="0" y="0" width="416" height="158" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="14" y="22" font-size="11.5" font-weight="700" fill="#0F172A">为什么先发者的优势随规模呈指数放大？</text>
+    <text x="14" y="45" font-size="10.5" fill="#334155">1. <tspan font-weight="700" fill="#0284C7">厂内空间复利</tspan>：做排产时顺路点亮的订单、BOM与产能损耗留在 Ω_k，</text>
+    <text x="26" y="62" font-size="10.5" fill="#334155">切入库存或工艺联动时免重复取数，交付周期从月级坍缩至天级；</text>
+    <text x="14" y="85" font-size="10.5" fill="#334155">2. <tspan font-weight="700" fill="#059669">跨厂轨迹复利</tspan>：对手可抄袭静态软件界面，但无法复制母模型在数百次</text>
+    <text x="26" y="102" font-size="10.5" fill="#334155">“假设→证伪→外圈反例/试产→作用域分裂”中训练出的校准轨迹权重；</text>
+    <text x="14" y="125" font-size="10.5" fill="#334155">3. <tspan font-weight="700" fill="#4F46E5">慢外圈内化</tspan>：前人踩过的外圈盲区（如隐藏色差表、浆料陈化拐点），在</text>
+    <text x="26" y="142" font-size="10.5" fill="#334155">新厂第一天直接成为母模型的内圈默认检查项，一次性批量打通。</text>
+  </g>
+</svg>

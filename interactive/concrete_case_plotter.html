@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-2 space-y-2.5 min-w-0">
+    <!-- Single Compact Control Row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
+      <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+        <button data-tab="mlcc" class="tab-btn px-2.5 py-1 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
+          流延30μm良率 (R2R先验→制浆前馈重塌缩)
+        </button>
+        <button data-tab="aps" class="tab-btn px-2.5 py-1 rounded-md font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--card-border)]">
+          排产提OEE (损失拆解+影子改单Δ_A)
+        </button>
+        <button data-tab="alumina" class="tab-btn px-2.5 py-1 rounded-md font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--card-border)]">
+          氧化铝能效 (Ω≈M_J重叠: ACM+Stroma)
+        </button>
+      </div>
+      <div id="sub-controls" class="flex items-center gap-1.5 shrink-0"></div>
+    </div>
+
+    <!-- Quantitative SVG Plot Container -->
+    <div id="plot-host" class="w-full rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-2.5 overflow-x-auto"></div>
+  </div>
+
+  <script>
+    let activeTab = "mlcc";
+    let mlccStage = 2; // 0: raw drift, 1: R2R prior baseline, 2: Omega feedforward + R2R
+    let apsWeek = 3;   // 0..3 (W1..W4)
+    let aluminaSi = "high"; // low | high
+
+    // Deterministic 45-batch film thickness generator (target 30.0 um)
+    const batches = Array.from({ length: 45 }, (_, i) => {
+      const agedSpike = (i === 9 || i === 21 || i === 33 || i === 40) ? 2.15 : ((i === 15 || i === 28) ? -1.85 : 0);
+      const slowDrift = -0.058 * i;
+      const microNoise = Math.sin(i * 1.9) * 0.24 + Math.cos(i * 3.1) * 0.14;
+      return {
+        id: i + 1,
+        aged: agedSpike !== 0,
+        raw: 30.2 + slowDrift + agedSpike + microNoise,
+        r2r: 30.0 + agedSpike * 0.92 + microNoise * 1.05,
+        full: 30.0 + agedSpike * 0.12 + microNoise * 0.85
+      };
+    });
+
+    function renderSubControls() {
+      const box = document.getElementById("sub-controls");
+      if (activeTab === "mlcc") {
+        box.innerHTML = [
+          ["0", "① 原始慢漂移(86.2%)"],
+          ["1", "② 单站R2R保底(91.4%)"],
+          ["2", "③ Ω制浆前馈+R2R(96.5%)"]
+        ].map(([v, label]) => `
+          <button data-m="${v}" class="m-btn px-2 py-0.5 rounded border text-xs ${parseInt(v)===mlccStage ? 'border-[var(--primary)] text-[var(--link)] font-semibold' : 'border-[var(--card-border)] text-[var(--muted-foreground)]'}">${label}</button>
+        `).join("");
+        box.querySelectorAll(".m-btn").forEach(b => b.onclick = () => { mlccStage = parseInt(b.dataset.m); render(); });
+      } else if (activeTab === "aps") {
+        box.innerHTML = [
+          ["0", "W1 初始DSL(改单38%)"],
+          ["1", "W2 挖出色差Excel(16%)"],
+          ["3", "W4 淡旺季分裂(2.4%)"]
+        ].map(([v, label]) => `
+          <button data-w="${v}" class="w-btn px-2 py-0.5 rounded border text-xs ${parseInt(v)===apsWeek ? 'border-[var(--primary)] text-[var(--link)] font-semibold' : 'border-[var(--card-border)] text-[var(--muted-foreground)]'}">${label}</button>
+        `).join("");
+        box.querySelectorAll(".w-btn").forEach(b => b.onclick = () => { apsWeek = parseInt(b.dataset.w); render(); });
+      } else {
+        box.innerHTML = [
+          ["low", "常规矿浆(SiO₂<0.9%)"],
+          ["high", "高硅矿浆作用域(SiO₂>1.3%)"]
+        ].map(([v, label]) => `
+          <button data-s="${v}" class="s-btn px-2 py-0.5 rounded border text-xs ${v===aluminaSi ? 'border-[var(--primary)] text-[var(--link)] font-semibold' : 'border-[var(--card-border)] text-[var(--muted-foreground)]'}">${label}</button>
+        `).join("");
+        box.querySelectorAll(".s-btn").forEach(b => b.onclick = () => { aluminaSi = b.dataset.s; render(); });
+      }
+    }
+
+    function renderMlccPlot() {
+      const W = 760, H = 265;
+      const x0 = 54, x1 = 736, y0 = 28, y1 = 198;
+      const mapX = i => x0 + (i / 44) * (x1 - x0);
+      const mapY = val => y1 - ((val - 26.8) / (33.2 - 26.8)) * (y1 - y0);
+
+      const key = mlccStage === 0 ? "raw" : (mlccStage === 1 ? "r2r" : "full");
+      const pts = batches.map((b, i) => `${mapX(i).toFixed(1)},${mapY(b[key]).toFixed(1)}`).join(" ");
+      const strokeColor = mlccStage === 0 ? "var(--muted-foreground)" : (mlccStage === 1 ? "var(--chart-1)" : "var(--success)");
+
+      const spikesSvg = batches.map((b, i) => {
+        if (!b.aged) return "";
+        const cx = mapX(i).toFixed(1), cy = mapY(b[key]).toFixed(1);
+        if (mlccStage < 2) {
+          return `<circle cx="${cx}" cy="${cy}" r="4.2" fill="var(--error)"/><text x="${cx}" y="${cy - 8}" text-anchor="middle" font-size="12" fill="var(--error)">陈化批#${b.id}</text>`;
+        }
+        return `<circle cx="${cx}" cy="${cy}" r="3.8" fill="var(--success)"/>`;
+      }).join("");
+
+      const y30 = mapY(30.0).toFixed(1);
+      const yTop = mapY(30.8).toFixed(1);
+      const yBot = mapY(29.2).toFixed(1);
+
+      const explain = mlccStage === 0
+        ? "当前状态：刮刀磨损导致膜厚持续下漂，叠加前道制浆存放>12h粘度跳变，15点电测良率仅 86.2%。"
+        : (mlccStage === 1
+          ? "单站 R2R 软先验保底：内圈回测确认慢漂移自相关，消除趋势项使良率升至 91.4%；但 6 个陈化批次仍产生尖峰 Δ_Y（纯反馈滞后1批）。"
+          : "高维空间 Ω 伴随重塌缩：针对残差尖峰命中未裁剪的【前道制浆存放时长×车间湿度】，经同源母浆拆分试产(Split-Lot)校准前馈，良率跃升至 96.5%。");
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block" style="min-width: 560px;">
+          <!-- Tolerance Band 30.0 +- 0.8 um -->
+          <rect x="${x0}" y="${yTop}" width="${x1 - x0}" height="${yBot - yTop}" fill="var(--success)" fill-opacity="0.12"/>
+          <line x1="${x0}" y1="${y30}" x2="${x1}" y2="${y30}" stroke="var(--success)" stroke-width="1.3" stroke-dasharray="5 3"/>
+          <!-- Axes -->
+          <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="var(--border)" stroke-width="1.4"/>
+          <line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="var(--border)" stroke-width="1.4"/>
+          <text x="${x0 - 6}" y="${mapY(32.5)}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">32.5μm</text>
+          <text x="${x0 - 6}" y="${parseFloat(y30) + 4}" text-anchor="end" font-size="12" font-weight="700" fill="var(--success)">30.0μm</text>
+          <text x="${x0 - 6}" y="${mapY(27.5)}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">27.5μm</text>
+          <text x="${x1}" y="${y1 + 18}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">同机台连续流延膜卷批次序列 (#1 → #45，另复用 340 批半截样本校准斜率) →</text>
+
+          <!-- Data Polyline -->
+          <polyline fill="none" stroke="${strokeColor}" stroke-width="2.4" points="${pts}"/>
+          ${spikesSvg}
+
+          <!-- Bottom Readout Strip -->
+          <text x="${x0}" y="${H - 16}" font-size="12" fill="var(--foreground)">${explain}</text>
+        </svg>
+      `;
+    }
+
+    function renderApsPlot() {
+      const rates = [38.0, 16.5, 7.2, 2.4];
+      const oees = [51.0, 61.5, 66.8, 71.2];
+      const curRate = rates[apsWeek];
+      const curOee = oees[apsWeek];
+      const ruleText = apsWeek === 0
+        ? "初始先验塌缩：解决方案先验拆解发现换模(-26%)+缺料(-15%)占总损失83%，直接编译齐套与交期 DSL；但排产员仍改单 38%（如否决深红急单#108）。"
+        : (apsWeek === 1
+          ? "外圈 L1 反例核实：针对 Δ_A 追问为何否决#108，挖出排产员桌面未入库的《纱线色差混排禁忌 Excel》并入 Ω，改单率骤降至 16.5%。"
+          : "条件作用域分裂 (Scope Splitting)：识别淡季常规单(合单≥5000m)与战略急单(<48h允许≥1500m)边界差异，改单率降至 2.4%，车间 OEE 升至 71.2%。");
+
+      return `
+        <svg viewBox="0 0 760 265" class="w-full h-auto block" style="min-width: 560px;">
+          <!-- Left: OEE Loss Pareto Waterfall -->
+          <text x="20" y="22" font-size="12" font-weight="700" fill="var(--foreground)">1. OEE 损失拆解（防裸模型死扣表面乘数）</text>
+          <rect x="24" y="38" width="52" height="130" rx="3" fill="var(--muted-foreground)" fill-opacity="0.45"/>
+          <text x="50" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">100%</text>
+          <text x="50" y="184" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">总工时</text>
+
+          <rect x="92" y="38" width="64" height="36" rx="3" fill="var(--error)"/>
+          <text x="124" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">-26%</text>
+          <text x="124" y="184" text-anchor="middle" font-size="12" fill="var(--error)">换模停机</text>
+
+          <rect x="172" y="74" width="64" height="22" rx="3" fill="var(--warning)"/>
+          <text x="204" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">-15%</text>
+          <text x="204" y="184" text-anchor="middle" font-size="12" fill="var(--warning)">缺料待机</text>
+
+          <rect x="252" y="96" width="58" height="12" rx="2" fill="var(--muted-foreground)"/>
+          <text x="281" y="184" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">微故障-8%</text>
+
+          <rect x="326" y="${168 - curOee * 1.3}" width="64" height="${curOee * 1.3}" rx="3" fill="var(--success)"/>
+          <text x="358" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${curOee}%</text>
+          <text x="358" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">当前OEE</text>
+
+          <!-- Right: Shadow Override Rate Δ_A Convergence -->
+          <text x="432" y="22" font-size="12" font-weight="700" fill="var(--foreground)">2. 影子伴飞人工改单率 Δ_A 收敛曲线</text>
+          <line x1="456" y1="168" x2="732" y2="168" stroke="var(--border)" stroke-width="1.4"/>
+          <line x1="456" y1="36" x2="456" y2="168" stroke="var(--border)" stroke-width="1.4"/>
+          <polyline fill="none" stroke="var(--link)" stroke-width="2.5" points="476,46 556,114 636,144 716,160"/>
+          <circle cx="${476 + apsWeek * 80}" cy="${[46,114,144,160][apsWeek]}" r="5.5" fill="var(--primary)"/>
+          <text x="${476 + apsWeek * 80}" y="${[46,114,144,160][apsWeek] - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">改单率 ${curRate}%</text>
+          <text x="476" y="184" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">W1</text>
+          <text x="556" y="184" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">W2(+色差表)</text>
+          <text x="716" y="184" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">W4(作用域分裂)</text>
+
+          <text x="20" y="246" font-size="12" fill="var(--foreground)">${ruleText}</text>
+        </svg>
+      `;
+    }
+
+    function renderAluminaPlot() {
+      const isHigh = aluminaSi === "high";
+      // Days 0..45: K(t) fouling curve & Total extra cost curve (U-shaped optimal cleaning window)
+      const kPts = [];
+      const costPts = [];
+      const optDay = isHigh ? 24 : 36;
+      for (let d = 0; d <= 45; d += 1.5) {
+        const x = 60 + (d / 45) * 660;
+        const accel = isHigh ? Math.pow(Math.max(0, d - 16) / 18, 2.2) * 0.34 : Math.pow(Math.max(0, d - 28) / 22, 1.8) * 0.16;
+        const kNorm = Math.max(0.35, 1.0 - 0.0075 * d - accel);
+        const yK = 188 - kNorm * 135;
+        kPts.push(`${x.toFixed(1)},${yK.toFixed(1)}`);
+
+        // Cost tradeoff: cleaning fixed cost / d + cumulative steam penalty
+        const uCost = 0.28 + Math.pow((d - optDay) / 22, 2) * (isHigh ? 0.62 : 0.42);
+        const yC = 188 - Math.min(0.95, uCost) * 135;
+        costPts.push(`${x.toFixed(1)},${yC.toFixed(1)}`);
+      }
+      const optX = (60 + (optDay / 45) * 660).toFixed(1);
+
+      return `
+        <svg viewBox="0 0 760 265" class="w-full h-auto block" style="min-width: 560px;">
+          <line x1="60" y1="188" x2="720" y2="188" stroke="var(--border)" stroke-width="1.4"/>
+          <line x1="60" y1="36" x2="60" y2="188" stroke="var(--border)" stroke-width="1.4"/>
+
+          <!-- ACM Steady-State Design Baseline -->
+          <line x1="60" y1="53" x2="720" y2="53" stroke="var(--chart-1)" stroke-width="1.6" stroke-dasharray="6 3"/>
+          <text x="716" y="47" text-anchor="end" font-size="12" font-weight="600" fill="var(--link)">ACM 稳态机理衡算基准 K₀ (守恒律自动剔除 DCS 坏表噪点)</text>
+
+          <!-- Stroma Dynamic Fouling K(t) -->
+          <polyline fill="none" stroke="var(--success)" stroke-width="2.5" points="${kPts.join(' ')}"/>
+          <text x="155" y="96" font-size="12" font-weight="700" fill="var(--success)">Stroma 动态反演传热系数 K(t)</text>
+
+          <!-- Total Steam + Downtime Tradeoff Cost Curve -->
+          <polyline fill="none" stroke="var(--warning)" stroke-width="2.2" points="${costPts.join(' ')}"/>
+          <line x1="${optX}" y1="38" x2="${optX}" y2="188" stroke="var(--error)" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <text x="${optX}" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">最佳清洗窗口: 第 ${optDay} 天</text>
+
+          <text x="720" y="206" text-anchor="end" font-size="12" fill="var(--muted-foreground)">蒸发器连续运行天数 t (0 → 45 天) →</text>
+          <text x="60" y="246" font-size="12" fill="var(--foreground)">${isHigh ? '高硅矿浆作用域 (SiO₂>1.3%)：第 18 天后进入结疤指数加速拐点，Stroma 提前锁定第 24 天清洗，避免强行延后导致爆管与蒸汽超耗。' : '常规矿浆作用域 (SiO₂<0.9%)：结垢呈平缓线性衰减，可安全延后至第 36 天配合订单低谷期清洗，最大化连续产能。'}</text>
+        </svg>
+      `;
+    }
+
+    function render() {
+      renderSubControls();
+      const host = document.getElementById("plot-host");
+      host.innerHTML = activeTab === "mlcc" ? renderMlccPlot() : (activeTab === "aps" ? renderApsPlot() : renderAluminaPlot());
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const on = btn.dataset.tab === activeTab;
+        btn.className = on
+          ? "tab-btn px-2.5 py-1 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : "tab-btn px-2.5 py-1 rounded-md font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--card-border)]";
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => { activeTab = btn.dataset.tab; render(); };
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 690" width="100%" height="100%" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="f-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/>
+    </marker>
+    <marker id="f-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="f-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="f-ind" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="0" y="0" width="1180" height="690" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Main Header -->
+  <text x="590" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#0F172A">双循环反馈实证轨迹：排产改单差 Δ_A 与流延实测差 Δ_Y 如何让空间 Ω“越来越丰富、越来越准”</text>
+  <text x="590" y="55" text-anchor="middle" font-size="12.5" fill="#475569">不靠空泛堆砌文档，而是通过具体业务偏差精确定位闭包破缺（开垦暗表与跨工序新维度）并触发条件作用域分裂（细化规律边界）</text>
+
+  <!-- ==================== TOP TRACK: SCHEDULING OVERRIDE FEEDBACK (Δ_A) ==================== -->
+  <rect x="22" y="72" width="1136" height="282" rx="12" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.6"/>
+  <rect x="22" y="72" width="1136" height="34" rx="12" fill="#E0F2FE"/>
+  <rect x="22" y="94" width="1136" height="12" fill="#E0F2FE"/>
+  <text x="40" y="94" font-size="13.5" font-weight="700" fill="#0C4A6E">实证轨迹 A（运营排产场景）：影子伴飞捕获“人工改单行为差 Δ_A” → 挖出本地隐藏色差 Excel + 分裂淡旺季合单作用域</text>
+
+  <!-- Step A1: Shadow Gantt Diff Visual -->
+  <g transform="translate(38, 118)">
+    <rect x="0" y="0" width="356" height="218" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="14" y="22" font-size="12" font-weight="700" fill="#1E293B">1. 外圈 L3 影子排产比对（机台 #2 周二排程切片）</text>
+
+    <!-- Model Schedule -->
+    <text x="14" y="52" font-size="10.5" font-weight="600" fill="#475569">模型推演 A_model:</text>
+    <rect x="118" y="38" width="96" height="22" rx="4" fill="#38BDF8"/>
+    <text x="166" y="53" text-anchor="middle" font-size="10" font-weight="600" fill="#FFFFFF">工单#104 米白带</text>
+    <rect x="220" y="38" width="118" height="22" rx="4" fill="#F43F5E"/>
+    <text x="279" y="53" text-anchor="middle" font-size="10" font-weight="600" fill="#FFFFFF">工单#108 深红急单</text>
+
+    <!-- Human Override Schedule -->
+    <text x="14" y="98" font-size="10.5" font-weight="600" fill="#0F172A">排产员实排 A_human:</text>
+    <rect x="118" y="84" width="96" height="22" rx="4" fill="#38BDF8"/>
+    <text x="166" y="99" text-anchor="middle" font-size="10" font-weight="600" fill="#FFFFFF">工单#104 米白带</text>
+    <rect x="220" y="84" width="118" height="22" rx="4" fill="#10B981"/>
+    <text x="279" y="99" text-anchor="middle" font-size="10" font-weight="600" fill="#FFFFFF">人工改插 #112 浅灰带</text>
+
+    <!-- Delta_A callout -->
+    <path d="M 279 62 L 279 82" stroke="#E11D48" stroke-width="2.2" marker-end="url(#f-rose)"/>
+    <rect x="122" y="118" width="218" height="38" rx="6" fill="#FFF1F2" stroke="#FDA4AF"/>
+    <text x="231" y="135" text-anchor="middle" font-size="10.5" font-weight="700" fill="#BE123C">捕获高信噪比行为差 Δ_A ≠ 0</text>
+    <text x="231" y="150" text-anchor="middle" font-size="9.5" fill="#881337">ERP中#108已齐套且交期更紧，为何被人工否决？</text>
+
+    <text x="14" y="178" font-size="10.5" fill="#334155">→ 内圈检索现有 ERP 字段无法解释（触发闭包破缺）</text>
+    <text x="14" y="197" font-size="10.5" font-weight="600" fill="#0369A1">→ 自动生成具体反例选择题推送 L1 排产员核实</text>
+  </g>
+
+  <line x1="394" y1="226" x2="424" y2="226" stroke="#0284C7" stroke-width="2.2" marker-end="url(#f-sky)"/>
+
+  <!-- Step A2: Phase-Space Scope Splitting & Dimension Expansion in Omega -->
+  <g transform="translate(428, 118)">
+    <rect x="0" y="0" width="378" height="218" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="14" y="22" font-size="12" font-weight="700" fill="#1E293B">2. 回写空间 Ω：新维度开垦 + 条件作用域分裂</text>
+
+    <!-- New Dimension Box -->
+    <rect x="14" y="34" width="350" height="46" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+    <text x="24" y="52" font-size="11" font-weight="700" fill="#065F46">【越来越丰富】挖出未入库暗表：排产员本地《纱线色差禁忌 Excel》</text>
+    <text x="24" y="70" font-size="10" fill="#047857">Ω 新增要素列 color_group，编译新增 DSL：Δcolor(lot_i, lot_j) &gt; 3 ⇒ 强制洗机</text>
+
+    <!-- 2D Phase Space Plot showing Scope Splitting! -->
+    <rect x="14" y="90" width="350" height="116" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="24" y="107" font-size="10.5" font-weight="700" fill="#312E81">【越来越准】合单批量规则在相空间中的作用域分裂 (Scope Splitting)：</text>
+    <!-- Axes: X = Order Urgency (Lead time), Y = Batch Size -->
+    <line x1="56" y1="186" x2="344" y2="186" stroke="#64748B" stroke-width="1.2"/>
+    <line x1="56" y1="186" x2="56" y2="118" stroke="#64748B" stroke-width="1.2"/>
+    <text x="50" y="128" text-anchor="end" font-size="9" fill="#64748B">最小合单</text>
+    <text x="344" y="199" text-anchor="end" font-size="9" fill="#64748B">交期紧迫度 / 车间负荷 →</text>
+
+    <!-- Left Region: Normal Scope 1 -->
+    <rect x="57" y="122" width="145" height="63" fill="#EEF2FF"/>
+    <line x1="57" y1="142" x2="202" y2="142" stroke="#4F46E5" stroke-width="2"/>
+    <text x="129" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#312E81">作用域 S₁ (常规单交期&gt;5d)</text>
+    <text x="129" y="162" text-anchor="middle" font-size="9.5" fill="#4338CA">合单阈值 ≥ 5000 米 (保OEE)</text>
+
+    <!-- Split boundary -->
+    <line x1="202" y1="118" x2="202" y2="186" stroke="#E11D48" stroke-width="1.6" stroke-dasharray="3 2"/>
+
+    <!-- Right Region: Urgent Peak Scope 2 -->
+    <rect x="203" y="122" width="138" height="63" fill="#FFFBEB"/>
+    <line x1="203" y1="168" x2="341" y2="168" stroke="#D97706" stroke-width="2"/>
+    <text x="272" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">作用域 S₂ (战略客户急单&lt;48h)</text>
+    <text x="272" y="158" text-anchor="middle" font-size="9.5" fill="#B45309">允许 ≥ 1500 米破例排入</text>
+  </g>
+
+  <line x1="806" y1="226" x2="836" y2="226" stroke="#059669" stroke-width="2.2" marker-end="url(#f-em)"/>
+
+  <!-- Step A3: Quantitative Convergence Curve of Human Override Rate -->
+  <g transform="translate(840, 118)">
+    <rect x="0" y="0" width="300" height="218" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="14" y="22" font-size="12" font-weight="700" fill="#1E293B">3. 闭环收敛实效：人工改单率坍缩曲线</text>
+
+    <line x1="42" y1="172" x2="278" y2="172" stroke="#475569" stroke-width="1.3"/>
+    <line x1="42" y1="172" x2="42" y2="48" stroke="#475569" stroke-width="1.3"/>
+    <text x="36" y="56" text-anchor="end" font-size="9.5" fill="#64748B">40%</text>
+    <text x="36" y="114" text-anchor="end" font-size="9.5" fill="#64748B">20%</text>
+    <text x="36" y="172" text-anchor="end" font-size="9.5" fill="#64748B">0%</text>
+    <text x="278" y="188" text-anchor="end" font-size="9.5" fill="#475569">伴飞周次 (W1 → W4)</text>
+
+    <!-- Decay curve -->
+    <path d="M 52 58 L 112 96 L 178 148 L 264 165" fill="none" stroke="#0284C7" stroke-width="2.8"/>
+    <circle cx="52" cy="58" r="4" fill="#E11D48"/>
+    <text x="60" y="56" font-size="9.5" font-weight="600" fill="#BE123C">W1: 38% (缺暗表规则)</text>
+    <circle cx="112" cy="96" r="4" fill="#D97706"/>
+    <text x="120" y="95" font-size="9.5" fill="#B45309">W2: 并入色差Excel</text>
+    <circle cx="178" cy="148" r="4" fill="#4F46E5"/>
+    <text x="155" y="138" font-size="9.5" fill="#4338CA">W3: 淡旺季分裂</text>
+    <circle cx="264" cy="165" r="4.5" fill="#059669"/>
+    <text x="215" y="158" font-size="10" font-weight="700" fill="#059669">W4: 2.4% (准自动驾驶)</text>
+
+    <text x="14" y="206" font-size="10" fill="#065F46" font-weight="600">顺路点亮采购周期与产能，直接支撑库存重塌缩</text>
+  </g>
+
+
+  <!-- ==================== BOTTOM TRACK: TAPE-CASTING YIELD FEEDBACK (Δ_Y) ==================== -->
+  <rect x="22" y="372" width="1136" height="296" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.6"/>
+  <rect x="22" y="372" width="1136" height="34" rx="12" fill="#ECFDF5"/>
+  <rect x="22" y="394" width="1136" height="12" fill="#ECFDF5"/>
+  <text x="40" y="394" font-size="13.5" font-weight="700" fill="#064E3B">实证轨迹 B（离散流延—备片良率场景）：60 批次膜厚/良率残差 Δ_Y → 内圈自证 R2R 保底 + 伴随检索突破跨工序制浆前馈</text>
+
+  <!-- Large Quantitative 60-Batch Time-Series Plot (Left + Center, 740px wide!) -->
+  <g transform="translate(38, 418)">
+    <rect x="0" y="0" width="730" height="232" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="16" y="21" font-size="12" font-weight="700" fill="#1E293B">流延膜片厚度追踪序列（目标 30.0 μm）与三阶段模型演进残差对比</text>
+
+    <!-- Plot Area -->
+    <rect x="48" y="34" width="662" height="152" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <!-- Target 30.0um green tolerance band -->
+    <rect x="48" y="92" width="662" height="34" fill="#ECFDF5"/>
+    <line x1="48" y1="109" x2="710" y2="109" stroke="#059669" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <text x="44" y="113" text-anchor="end" font-size="9.5" font-weight="700" fill="#059669">30.0μm</text>
+    <text x="44" y="54" text-anchor="end" font-size="9" fill="#64748B">32.5μm</text>
+    <text x="44" y="174" text-anchor="end" font-size="9" fill="#64748B">27.5μm</text>
+
+    <!-- Stage Dividers -->
+    <line x1="268" y1="34" x2="268" y2="186" stroke="#6366F1" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line x1="504" y1="34" x2="504" y2="186" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+    <!-- Stage Headers inside Plot -->
+    <text x="158" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#64748B">阶段 ① 原始批次 (批#1~#20 · 良率 86.2%)</text>
+    <text x="386" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#4338CA">阶段 ② 内圈自证 R2R 补偿保底 (#21~#42 · 良率 91.4%)</text>
+    <text x="607" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#065F46">阶段 ③ 重塌缩: 制浆前馈+R2R (#43~#60 · 96.5%)</text>
+
+    <!-- Stage 1 Curve: Downward blade wear drift + noise -->
+    <path d="M 58 98 L 78 104 L 98 112 L 118 72 L 138 122 L 158 130 L 178 139 L 198 146 L 218 156 L 238 162 L 258 169" fill="none" stroke="#94A3B8" stroke-width="2.2"/>
+    <text x="175" y="176" font-size="9.5" fill="#64748B">刮刀磨损/浆料慢漂移失控</text>
+
+    <!-- Stage 2 Curve: R2R flattens slow drift around 30um, BUT 3 sharp spikes remain! -->
+    <path d="M 272 111 L 292 106 L 312 112 L 332 54 L 352 114 L 372 107 L 392 110 L 412 58 L 432 113 L 452 108 L 472 164 L 494 109" fill="none" stroke="#4F46E5" stroke-width="2.3"/>
+    <!-- Highlight Residual Spikes Delta_Y -->
+    <circle cx="332" cy="54" r="4.5" fill="#E11D48"/>
+    <circle cx="412" cy="58" r="4.5" fill="#E11D48"/>
+    <circle cx="472" cy="164" r="4.5" fill="#E11D48"/>
+    <text x="372" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="#BE123C">突发残差尖峰 Δ_Y (纯反馈R2R滞后1批无法消除!)</text>
+
+    <!-- Stage 3 Curve: Cross-stage Slurry Viscosity/Aging Feedforward + R2R + Split-Lot calibrated -->
+    <path d="M 510 108 L 532 111 L 554 107 L 576 110 L 598 108 L 620 109 L 642 107 L 664 110 L 686 108 L 702 109" fill="none" stroke="#059669" stroke-width="2.8"/>
+    <text x="607" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">跨工序前馈提前补偿跳变，CPK 提升 1.8 倍</text>
+
+    <!-- Bottom Caption of Plot -->
+    <text x="16" y="206" font-size="10.5" fill="#334155">• <tspan font-weight="700" fill="#4338CA">半截样本复用</tspan>：未贯通电测的 340 批“流延刀高→纸单膜厚”分段样本在内圈直接用于校准工站局部增益，不因漏斗断链而浪费</text>
+    <text x="16" y="223" font-size="10.5" fill="#334155">• <tspan font-weight="700" fill="#065F46">突破专家单站局限</tspan>：若过早按单站 R2R 裁剪掉前道制浆表，模型将永远卡在 91.4% 无法解释 #24/#35/#41 批的残差尖峰</text>
+  </g>
+
+  <line x1="768" y1="534" x2="798" y2="534" stroke="#059669" stroke-width="2.2" marker-end="url(#f-em)"/>
+
+  <!-- Right Box of Bottom Track: Ω Companion Hit & Split-Lot Wet Experiment Schematic -->
+  <g transform="translate(802, 418)">
+    <rect x="0" y="0" width="338" height="232" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="14" y="21" font-size="12" font-weight="700" fill="#1E293B">尖峰破局：Ω 伴随检索 + 同源拆分试产 (L3)</text>
+
+    <rect x="14" y="33" width="310" height="52" rx="6" fill="#EEF2FF" stroke="#A5B4FC"/>
+    <text x="24" y="51" font-size="10.5" font-weight="700" fill="#312E81">1. 内圈针对残差尖峰 Δ_Y 扫描未裁剪空间 Ω：</text>
+    <text x="24" y="69" font-size="10" fill="#1E1B4B">命中伴随因子：【前道制浆存放时长 &gt; 12h ∧ 湿度 &gt; 70%】</text>
+
+    <!-- Split-Lot Genealogy Diagram -->
+    <rect x="14" y="95" width="310" height="88" rx="6" fill="#FFFFFF" stroke="#6EE7B7"/>
+    <text x="24" y="113" font-size="10.5" font-weight="700" fill="#065F46">2. 外圈 L3 同源母浆拆分对照试产（剥离原料混杂）：</text>
+    <!-- Parent Drum -->
+    <rect x="24" y="128" width="76" height="36" rx="5" fill="#FEF3C7" stroke="#F59E0B"/>
+    <text x="62" y="144" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">母浆批 #42</text>
+    <text x="62" y="157" text-anchor="middle" font-size="8.5" fill="#78350F">(存放 14.5h)</text>
+
+    <!-- Split arrows -->
+    <line x1="100" y1="138" x2="134" y2="128" stroke="#64748B" stroke-width="1.5" marker-end="url(#f-sky)"/>
+    <line x1="100" y1="152" x2="134" y2="162" stroke="#059669" stroke-width="1.5" marker-end="url(#f-em)"/>
+
+    <rect x="138" y="117" width="174" height="24" rx="4" fill="#FFF1F2" stroke="#FDA4AF"/>
+    <text x="225" y="133" text-anchor="middle" font-size="9.5" fill="#9F1239">对照子卷 A (原刀高) → 32.1μm / NG高</text>
+
+    <rect x="138" y="149" width="174" height="24" rx="4" fill="#ECFDF5" stroke="#34D399"/>
+    <text x="225" y="165" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065F46">前馈子卷 B (刀高-1.8μm) → 30.1μm ✓</text>
+
+    <text x="14" y="203" font-size="10" fill="#334155">3. 晋升 L3 真规律写回 Ω，重塌缩升级跨工序模型；</text>
+    <text x="14" y="220" font-size="10" font-weight="600" fill="#047857">4. L4 推动切割站补齐扫码，贯通样本由 60 批升至 350+ 批。</text>
+  </g>
+</svg>

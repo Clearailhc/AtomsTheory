@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-1.5 space-y-2 min-w-0">
+    <!-- Single Compact Control Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
+      <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+        <button data-mode="discrete_aps" class="mode-btn px-2.5 py-1 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
+          离散：排产截面 M_J1 (Ω ≫ M_J)
+        </button>
+        <button data-mode="discrete_yield" class="mode-btn px-2.5 py-1 rounded-md font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--card-border)]">
+          离散：良率截面 M_J2 (换视角塌缩)
+        </button>
+        <button data-mode="alumina" class="mode-btn px-2.5 py-1 rounded-md font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--card-border)]">
+          连续氧化铝：Ω ≈ M_J 高度重叠
+        </button>
+      </div>
+      <button id="pulse-btn" class="px-2.5 py-1 rounded-md font-medium border border-[var(--card-border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-80 shrink-0">
+        ↻ 注入反馈光束 Δ
+      </button>
+    </div>
+
+    <!-- Pure 3D Geometric Canvas (No Text Boxes) -->
+    <div class="relative w-full overflow-hidden rounded-lg border border-[var(--card-border)] bg-[var(--card)]">
+      <canvas id="space-canvas" class="w-full block" style="height: 330px;"></canvas>
+      <div id="hud-caption" class="pointer-events-none absolute bottom-2 left-3 right-3 flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+        <span id="caption-left">拖拽可旋转 3D 空间 · 高维立方体 Ω 向下方低维平面有向投影生成 M_J1</span>
+        <span id="caption-right" class="font-mono">dim(Ω) ≫ dim(M_J)</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("space-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let mode = "discrete_aps"; // discrete_aps | discrete_yield | alumina
+    let rotY = 0.52;
+    let rotX = 0.34;
+    let dragging = false;
+    let lastX = 0, lastY = 0;
+    let pulses = [];
+    let litBonus = 0;
+
+    // Generate 110 deterministic 3D nodes for Omega
+    const N = 110;
+    const nodes = [];
+    for (let i = 0; i < N; i++) {
+      // Halton-like quasi-random distribution inside [-1, 1]^3
+      const fx = ((i * 0.6180339887) % 1) * 2 - 1;
+      const fy = ((i * 0.3819660112 + 0.17) % 1) * 2 - 1;
+      const fz = ((i * 0.7548776662 + 0.43) % 1) * 2 - 1;
+
+      // Torus/tube coordinates for Alumina continuous closed manifold
+      const t = (i / N) * Math.PI * 2;
+      const tubeAngle = (i * 2.4) % (Math.PI * 2);
+      const R = 0.72 + 0.14 * Math.sin(3 * t);
+      const r = 0.16;
+      const ax = (R + r * Math.cos(tubeAngle)) * Math.cos(t);
+      const ay = 0.32 * Math.sin(2 * t) + r * Math.sin(tubeAngle);
+      const az = (R + r * Math.cos(tubeAngle)) * Math.sin(t);
+
+      nodes.push({
+        cx: fx * 0.88, cy: fy * 0.88, cz: fz * 0.88,
+        ax, ay, az,
+        x: fx * 0.88, y: fy * 0.88, z: fz * 0.88,
+        groupAps: Math.abs(fy + 0.15) < 0.38,      // nodes contributing to APS slice
+        groupYield: Math.abs(fx - fz) < 0.52,      // orthogonal nodes contributing to Yield slice
+        litLevel: i % 5 === 0 ? 2 : (i % 3 === 0 ? 1 : 0)
+      });
+    }
+
+    // Precompute edges in cube & torus
+    const cubeEdges = [];
+    for (let i = 0; i < N; i++) {
+      for (let j = i + 1; j < N; j++) {
+        const dx = nodes[i].cx - nodes[j].cx;
+        const dy = nodes[i].cy - nodes[j].cy;
+        const dz = nodes[i].cz - nodes[j].cz;
+        if (dx*dx + dy*dy + dz*dz < 0.23) cubeEdges.push([i, j]);
+      }
+    }
+
+    const cubeCorners = [
+      [-0.95,-0.95,-0.95],[0.95,-0.95,-0.95],[0.95,0.95,-0.95],[-0.95,0.95,-0.95],
+      [-0.95,-0.95,0.95],[0.95,-0.95,0.95],[0.95,0.95,0.95],[-0.95,0.95,0.95]
+    ];
+    const cubeFrame = [
+      [0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]
+    ];
+
+    function project3D(x, y, z, w, h, scale, offsetY) {
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+      const persp = 3.4 / (3.4 + z2 * 0.75);
+      return {
+        sx: w * 0.5 + x1 * scale * persp,
+        sy: h * offsetY + y2 * scale * persp,
+        depth: z2,
+        persp
+      };
+    }
+
+    function getThemeColors() {
+      const isLight = document.documentElement.classList.contains("light") ||
+        (() => {
+          const bg = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
+          return bg.startsWith("#f") || bg.startsWith("#F") || bg.startsWith("rgb(24") || bg.startsWith("rgb(25");
+        })();
+      return isLight ? {
+        frame: "rgba(99, 102, 241, 0.28)",
+        dimNode: "rgba(148, 163, 184, 0.42)",
+        edge: "rgba(99, 102, 241, 0.13)",
+        activeAps: "#0284C7",
+        planeAps: "rgba(2, 132, 199, 0.14)",
+        planeApsBorder: "rgba(2, 132, 199, 0.65)",
+        activeYield: "#059669",
+        planeYield: "rgba(5, 150, 105, 0.14)",
+        planeYieldBorder: "rgba(5, 150, 105, 0.65)",
+        aluminaCore: "#4F46E5",
+        aluminaShell: "rgba(14, 165, 233, 0.55)",
+        ray: "rgba(99, 102, 241, 0.26)",
+        pulse: "#D97706"
+      } : {
+        frame: "rgba(129, 140, 248, 0.32)",
+        dimNode: "rgba(148, 163, 184, 0.35)",
+        edge: "rgba(129, 140, 248, 0.15)",
+        activeAps: "#38BDF8",
+        planeAps: "rgba(56, 189, 248, 0.15)",
+        planeApsBorder: "rgba(56, 189, 248, 0.72)",
+        activeYield: "#34D399",
+        planeYield: "rgba(52, 211, 153, 0.15)",
+        planeYieldBorder: "rgba(52, 211, 153, 0.72)",
+        aluminaCore: "#818CF8",
+        aluminaShell: "rgba(56, 189, 248, 0.62)",
+        ray: "rgba(129, 140, 248, 0.3)",
+        pulse: "#FBBF24"
+      };
+    }
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener("resize", resize);
+    window.addEventListener("themechange", () => {});
+    resize();
+
+    canvas.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener("pointerup", () => { dragging = false; });
+    window.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      rotY += (e.clientX - lastX) * 0.008;
+      rotX = Math.max(-0.8, Math.min(0.9, rotX + (e.clientY - lastY) * 0.008));
+      lastX = e.clientX; lastY = e.clientY;
+    });
+
+    function triggerFeedbackPulse() {
+      litBonus = Math.min(5, litBonus + 1);
+      nodes.forEach((n, idx) => {
+        const active = mode === "alumina" ? (idx % 3 === 0) :
+          (mode === "discrete_aps" ? n.groupAps : n.groupYield);
+        if (active && Math.random() < 0.48) {
+          pulses.push({ idx, t: 0 });
+          if (n.litLevel < 2) n.litLevel++;
+        }
+      });
+    }
+
+    document.getElementById("pulse-btn").addEventListener("click", triggerFeedbackPulse);
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        mode = btn.dataset.mode;
+        document.querySelectorAll(".mode-btn").forEach(b => {
+          b.className = b.dataset.mode === mode
+            ? "mode-btn px-2.5 py-1 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "mode-btn px-2.5 py-1 rounded-md font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--card-border)]";
+        });
+        const capL = document.getElementById("caption-left");
+        const capR = document.getElementById("caption-right");
+        if (mode === "alumina") {
+          capL.textContent = "连续生产（氧化铝特例）：固定管道流形 Ω 与外层网格模型 M_J 近乎 1:1 紧贴重叠";
+          capR.textContent = "Ω ≈ M_J (同构重叠)";
+        } else if (mode === "discrete_aps") {
+          capL.textContent = "离散排产视角：庞大高维空间 Ω 仅将部分宏观维度投影折叠至下方约束多面体平面 M_J1";
+          capR.textContent = "dim(Ω) ≫ dim(M_J1)";
+        } else {
+          capL.textContent = "离散工艺良率视角：同一高维空间 Ω 沿正交截面塌缩出微观谱系曲面 M_J2（跨视角复用底盘）";
+          capR.textContent = "dim(Ω) ≫ dim(M_J2)";
+        }
+        triggerFeedbackPulse();
+      });
+    });
+
+    function animate() {
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width, h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+      const C = getThemeColors();
+
+      if (!dragging) rotY += 0.0038;
+
+      const isAlumina = mode === "alumina";
+      const scale = Math.min(w * 0.24, h * 0.31);
+      const centerOffsetY = isAlumina ? 0.50 : 0.39;
+
+      // Smoothly morph node positions between Cube (Discrete) and Closed Manifold (Alumina)
+      nodes.forEach(n => {
+        const tx = isAlumina ? n.ax * 1.15 : n.cx * 0.78;
+        const ty = isAlumina ? n.ay * 1.15 : n.cy * 0.68 - 0.18;
+        const tz = isAlumina ? n.az * 1.15 : n.cz * 0.78;
+        n.x += (tx - n.x) * 0.08;
+        n.y += (ty - n.y) * 0.08;
+        n.z += (tz - n.z) * 0.08;
+      });
+
+      if (!isAlumina) {
+        // 1. Draw Lower Collapsed M_J Plane first (y = +0.76)
+        const planeY = 0.76;
+        const ps = 0.92;
+        const pCorners = [
+          [-ps, planeY, -ps], [ps, planeY, -ps], [ps, planeY, ps], [-ps, planeY, ps]
+        ].map(p => project3D(p[0], p[1], p[2], w, h, scale, centerOffsetY));
+
+        ctx.beginPath();
+        pCorners.forEach((p, i) => i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
+        ctx.closePath();
+        ctx.fillStyle = mode === "discrete_aps" ? C.planeAps : C.planeYield;
+        ctx.fill();
+        ctx.strokeStyle = mode === "discrete_aps" ? C.planeApsBorder : C.planeYieldBorder;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Draw crisp internal geometric grid / branching lines on M_J plane
+        ctx.strokeStyle = mode === "discrete_aps" ? C.planeApsBorder : C.planeYieldBorder;
+        ctx.globalAlpha = 0.35;
+        for (let g = -0.6; g <= 0.61; g += 0.3) {
+          const a1 = project3D(-ps, planeY, g, w, h, scale, centerOffsetY);
+          const a2 = project3D(ps, planeY, g, w, h, scale, centerOffsetY);
+          ctx.beginPath(); ctx.moveTo(a1.sx, a1.sy); ctx.lineTo(a2.sx, a2.sy); ctx.stroke();
+          const b1 = project3D(g, planeY, -ps, w, h, scale, centerOffsetY);
+          const b2 = project3D(g, planeY, ps, w, h, scale, centerOffsetY);
+          ctx.beginPath(); ctx.moveTo(b1.sx, b1.sy); ctx.lineTo(b2.sx, b2.sy); ctx.stroke();
+        }
+        ctx.globalAlpha = 1.0;
+
+        // 2. Draw High-Dimensional Cube Wireframe Omega (shifted around y = -0.18)
+        const cPts = cubeCorners.map(c =>
+          project3D(c[0]*0.78, c[1]*0.68 - 0.18, c[2]*0.78, w, h, scale, centerOffsetY)
+        );
+        ctx.strokeStyle = C.frame;
+        ctx.lineWidth = 1.1;
+        cubeFrame.forEach(([a, b]) => {
+          ctx.beginPath();
+          ctx.moveTo(cPts[a].sx, cPts[a].sy);
+          ctx.lineTo(cPts[b].sx, cPts[b].sy);
+          ctx.stroke();
+        });
+
+        // 3. Draw internal soft edges of Omega
+        const nProj = nodes.map(n => project3D(n.x, n.y, n.z, w, h, scale, centerOffsetY));
+        ctx.strokeStyle = C.edge;
+        ctx.lineWidth = 0.9;
+        cubeEdges.forEach(([i, j]) => {
+          ctx.beginPath();
+          ctx.moveTo(nProj[i].sx, nProj[i].sy);
+          ctx.lineTo(nProj[j].sx, nProj[j].sy);
+          ctx.stroke();
+        });
+
+        // 4. Draw collapse projection rays from active Omega nodes down onto M_J plane
+        const activeColor = mode === "discrete_aps" ? C.activeAps : C.activeYield;
+        nodes.forEach((n, idx) => {
+          const isActive = mode === "discrete_aps" ? n.groupAps : n.groupYield;
+          if (!isActive) return;
+          const topP = nProj[idx];
+          const flatP = project3D(n.x * 0.92, planeY, n.z * 0.92, w, h, scale, centerOffsetY);
+
+          ctx.beginPath();
+          ctx.moveTo(topP.sx, topP.sy);
+          ctx.lineTo(flatP.sx, flatP.sy);
+          ctx.strokeStyle = C.ray;
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
+
+          // Projected point on M_J slice
+          ctx.beginPath();
+          ctx.arc(flatP.sx, flatP.sy, 2.4 * flatP.persp, 0, Math.PI * 2);
+          ctx.fillStyle = activeColor;
+          ctx.fill();
+        });
+
+        // 5. Draw Feedback Pulses traveling UP from M_J slice back into Omega!
+        pulses = pulses.filter(p => p.t < 1);
+        pulses.forEach(p => {
+          p.t += 0.026;
+          const n = nodes[p.idx];
+          const topP = nProj[p.idx];
+          const flatP = project3D(n.x * 0.92, planeY, n.z * 0.92, w, h, scale, centerOffsetY);
+          const px = flatP.sx + (topP.sx - flatP.sx) * p.t;
+          const py = flatP.sy + (topP.sy - flatP.sy) * p.t;
+
+          ctx.beginPath();
+          ctx.arc(px, py, 3.6, 0, Math.PI * 2);
+          ctx.fillStyle = C.pulse;
+          ctx.fill();
+        });
+
+        // 6. Draw Omega 3D Nodes
+        nodes.forEach((n, idx) => {
+          const p = nProj[idx];
+          const isActive = mode === "discrete_aps" ? n.groupAps : n.groupYield;
+          const r = (isActive ? 3.4 : (n.litLevel > 0 ? 2.5 : 1.9)) * p.persp;
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
+          ctx.fillStyle = isActive ? activeColor : (n.litLevel > 1 ? C.aluminaCore : C.dimNode);
+          ctx.fill();
+        });
+
+      } else {
+        // ==================== ALUMINA CONTINUOUS OVERLAP MODE (Ω ≈ M_J) ====================
+        const nProj = nodes.map(n => project3D(n.x, n.y, n.z, w, h, scale * 1.15, centerOffsetY));
+        // Outer tightly-overlapping M_J wireframe shell (1.07x envelope around the exact same manifold!)
+        const shellProj = nodes.map(n => project3D(n.x * 1.08, n.y * 1.08, n.z * 1.08, w, h, scale * 1.15, centerOffsetY));
+
+        // Continuous manifold core curve (Omega)
+        ctx.beginPath();
+        for (let i = 0; i <= N; i++) {
+          const p = nProj[i % N];
+          i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.strokeStyle = C.aluminaCore;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+
+        // Overlapping M_J mesh shell wrapping 1:1 around Omega
+        ctx.strokeStyle = C.aluminaShell;
+        ctx.lineWidth = 1.1;
+        for (let i = 0; i < N; i++) {
+          const s1 = shellProj[i];
+          const s2 = shellProj[(i + 1) % N];
+          const s3 = shellProj[(i + 7) % N];
+          const c1 = nProj[i];
+          ctx.beginPath(); ctx.moveTo(s1.sx, s1.sy); ctx.lineTo(s2.sx, s2.sy); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(s1.sx, s1.sy); ctx.lineTo(s3.sx, s3.sy); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(c1.sx, c1.sy); ctx.lineTo(s1.sx, s1.sy); ctx.stroke();
+        }
+
+        // Pulses along overlapping shell
+        pulses = pulses.filter(p => p.t < 1);
+        pulses.forEach(p => {
+          p.t += 0.03;
+          const idx = Math.floor((p.idx + p.t * 18) % N);
+          const pt = nProj[idx];
+          ctx.beginPath();
+          ctx.arc(pt.sx, pt.sy, 4.2, 0, Math.PI * 2);
+          ctx.fillStyle = C.pulse;
+          ctx.fill();
+        });
+
+        nodes.forEach((n, idx) => {
+          const p = nProj[idx];
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, 2.8 * p.persp, 0, Math.PI * 2);
+          ctx.fillStyle = C.aluminaCore;
+          ctx.fill();
+        });
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
